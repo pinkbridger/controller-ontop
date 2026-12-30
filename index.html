@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller Ontop: a client for Minecraft Bedrock</title>
+<meta name="description" content="Shows your controller on screen, plus 39 mods for Minecraft Bedrock on Windows. Free, by pinkbridger.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#0e1013;--panel:#15181d;--raise:#1e2229;--line:#262b33;--ink:#eef2f7;--dim:#98a2b0;--go:#ff7eb6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:var(--go)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--go);outline-offset:4px;border-radius:6px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+header{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+header::before{content:"";position:absolute;inset:0;background:url(game.jpg) right 45%/cover}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e1013 0,#0e1013e6 34%,#0e101333 62%,#0e101300),linear-gradient(0deg,#0e1013 0,#0e101300 30%)}
+.hero{position:relative;z-index:1;padding:84px 0 96px;max-width:560px}
+.hero img{width:84px;border-radius:20px;display:block;margin-bottom:22px}
+h1{font-size:clamp(42px,7vw,68px);line-height:1.02;letter-spacing:-.03em;font-weight:700}
+h1 span{color:var(--go)}
+.lead{font-size:20px;margin:18px 0 30px;color:#d3dae4;max-width:30em}
+.get{display:inline-flex;align-items:center;gap:14px;background:var(--go);color:#111;text-decoration:none;font-weight:650;font-size:21px;padding:17px 30px;border-radius:16px;transition:transform .15s,background .15s}
+.get:hover{background:#ff9cc7;transform:translateY(-2px)}
+.get svg{width:22px;height:22px}
+.small{color:var(--dim);font-size:15px;margin-top:14px}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-size:32px;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
+section>.wrap>p:not(.warn){color:var(--dim);max-width:60ch}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;counter-reset:s}
+.steps li{background:var(--panel);border-radius:18px;padding:24px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--go);color:#111;font-weight:700;margin-bottom:14px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.steps span{color:var(--dim)}
+.warn{margin-top:22px;background:var(--raise);border-radius:14px;padding:18px 22px;color:#d3dae4;max-width:none}
+.show{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.show img{width:100%;aspect-ratio:828/536;object-fit:cover;display:block;border-radius:16px;border:1px solid var(--line)}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:30px}
+.groups h3{font-size:19px;color:var(--go);margin-bottom:8px}
+.groups ul{list-style:none;padding:0}
+.groups li{padding:7px 0;border-bottom:1px solid var(--line)}
+details{background:var(--panel);border-radius:14px;padding:16px 22px;margin-top:12px}
+summary{cursor:pointer;font-weight:600;font-size:18px}
+details p{color:var(--dim);margin-top:8px;max-width:70ch}
+footer{padding:40px 0 60px;color:var(--dim);font-size:15px}
+footer p+p{margin-top:8px}
+@media(max-width:800px){.steps,.groups,.show{grid-template-columns:1fr}.hero{padding:56px 0 64px}header::after{background:linear-gradient(0deg,#0e1013 0,#0e1013d9 60%,#0e1013b3)}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="hero">
+<img src="logo.png" alt="">
+<h1>Controller <span>Ontop</span></h1>
+<p class="lead">Shows your controller on screen while you play Minecraft Bedrock, with 39 mods you can turn on and off.</p>
+<a class="get" href="https://github.com/pinkbridger/controller-ontop/releases/latest/download/ControllerOntopApp.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>Download for Windows</a>
+<p class="small" id="ver">Free. Windows 10 and 11.</p>
+</div></div></header>
+
+<section><div class="wrap">
+<h2>Get it running</h2>
+<ol class="steps">
+<li><b>Open the download</b><span>It's called ControllerOntopApp.exe and it's in your Downloads folder.</span></li>
+<li><b>Press Install</b><span>It downloads the client, adds a shortcut to your desktop and opens.</span></li>
+<li><b>Press Play</b><span>Minecraft opens with the client in it. Press Insert in the game for the menu.</span></li>
+</ol>
+<p class="warn">Windows may say the app is from an unknown publisher. It's a small home-made app that isn't signed, so that's normal. Only download it from this page. If your antivirus removes it, leave it that way and tell pinkbridger.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>What it looks like</h2>
+<p>Everything is in one menu. Pick your own colours and drag things where you want them.</p>
+<div class="show"><img src="menu.png" alt="The menu, showing cards for each mod"><img src="game.jpg" style="object-position:right" alt="The controller on screen in the game, with the A button lit up"><img src="time.png" alt="The Time changer mod, with a slider from sunrise to night"><img src="voice.png" alt="The Voice chat mod, with buttons to make or join a room"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Some of the mods</h2>
+<div class="groups">
+<div><h3>Controller</h3><ul><li>Xbox, PlayStation and Nintendo looks</li><li>Your own layout and colours</li><li>Back buttons</li><li>Stick drift fix and stick tester</li><li>Aim curve and sensitivity</li><li>Battery warning</li></ul></div>
+<div><h3>Playing</h3><ul><li>FPS boost and FPS limit</li><li>Motion blur</li><li>Zoom and free look</li><li>Auto sprint</li><li>Voice chat with friends</li><li>Profiles for PvP, bridging and more</li></ul></div>
+<div><h3>On screen</h3><ul><li>CPS, FPS, ping and clock</li><li>Your own crosshair</li><li>Time changer and weather</li><li>Fullbright and colour filters</li><li>Capes, just for you</li><li>Low health warning</li></ul></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Questions</h2>
+<details><summary>Does it work on phones or consoles?</summary><p>No, only Minecraft for Windows (Bedrock). It doesn't work with Java Edition.</p></details>
+<details><summary>How do I update it?</summary><p>Open the app. If there's a new version, an Update button shows up. Click it with Minecraft closed.</p></details>
+<details><summary>Is it a cheat?</summary><p>It has no reach, auto-clicker or seeing through walls. Some servers still don't allow clients, or things like free look, so check a server's rules first.</p></details>
+<details><summary>Can other people see my cape or name tag?</summary><p>No, only you can. The same goes for the time and weather.</p></details>
+<details><summary>How do I remove it?</summary><p>Close Minecraft and the app. Turn the Controller Ontop pack off in Minecraft under Settings, Global Resources. Then press Windows + R, type %LOCALAPPDATA%\Programs, and delete the Controller Ontop folder and its shortcuts.</p></details>
+</div></section>
+
+<footer><div class="wrap"><p>Made by pinkbridger using Claude. All versions are on <a href="https://github.com/pinkbridger/controller-ontop/releases">GitHub</a>.</p><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></div></footer>
+<script>
+fetch("https://api.github.com/repos/pinkbridger/controller-ontop/releases/latest").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.tag_name)document.getElementById("ver").textContent="Version "+j.tag_name.replace(/^v/i,"")+". Free. Windows 10 and 11."}).catch(()=>{});
+</script>
+</body>
+</html>
